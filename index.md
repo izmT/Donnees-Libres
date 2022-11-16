@@ -23,4 +23,3 @@ travailler le projet Données Libres.
 - [Sujet du projet](projet.pdf)
 - squelettes de programmes
 - données (dans le sous-répertoires `donnees`)
-

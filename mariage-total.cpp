@@ -7,7 +7,19 @@ using namespace std;
 
 /** Calcule et affiche le nombre total de mariages célébrés entre 2010 et 2015 **/
 int main() {
+    ifstream fichier;
+    fichier.open ("donnees/Statistiques-des-jours-des-mariges.txt");  // Ouverture du fichier
+    if(not fichier){
+        throw runtime_error("Error à l'ouverture du fichier");
+         
+    int annee;
+    string jour;
+    int nombre;
+    int somme;
+    somme=0    
+    while (fichier>>annee and fichier>>jour and fichier>>nombre)
+        somme=somme+nombre;
     // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction main non implantée ligne 11");
+    f
 }
 
