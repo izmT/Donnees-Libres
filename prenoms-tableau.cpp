@@ -21,8 +21,9 @@ vector<vector<string>> tableauTest = {
  * @param tableau un tableau à deux dimensions
  **/
 void afficheTableau(vector<vector<string>> tableau) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction afficheTableau non implantée ligne 25");
+    for (int i = 0; i< tableauTest.size(); i++);
+    
+
 }
 
 void testAfficheTableau() {
