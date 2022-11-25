@@ -21,7 +21,9 @@ vector<vector<string>> tableauTest = {
  * @param tableau un tableau à deux dimensions
  **/
 void afficheTableau(vector<vector<string>> tableau) {
-    for (int i = 0; i< tableauTest.size(); i++);
+    for (int i = 0; i< tableauTest.size(); i++){
+        for (int j = 0; j<Tableau[i].size();j++){              //Parcours tous les sous-tableaux
+            cout<<tableau[i][j]<<""
     
 
 }
