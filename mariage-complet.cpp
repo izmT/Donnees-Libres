@@ -61,6 +61,16 @@ void testIndiceJour() {
  * case d'indice i, on trouve le nombre total de mariages célébrés le jour i
  **/
 vector<int> litTableauJours(string nom_fichier) {
+    ifstream fichier; //Déclaration
+    fichier.open("nom_fichier"); // Ouverture de fichier 
+    vector<>tab;
+    tab = vector<int>(7);
+    
+    
+    
+    
+    
+    
     // Remplacer cette ligne et la suivante par le code adéquat
     throw runtime_error("Fonction litTableauJours non implantée ligne 65");
 }
@@ -95,8 +105,9 @@ void testSomme() {
  * (on arrondit à l'entier inférieur)
  **/
 int moyenne(vector<int> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction moyenne non implantée ligne 99");
+    return somme(vector<int>t ) % t.size
+        
+
 }
 
 /** Test de la fonction moyenne **/
