@@ -88,9 +88,13 @@ void testLitTableauJours() {
  * @return la somme des valeurs du tableau
  **/
 int somme(vector<int> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction somme non implantée ligne 82");
+   int somme = 0
+    for(int i = 0 ; i<t.size(); i++){
+       somme+=t[i];
 }
+return somme;
+}
+
 
 /** Test de la fonction somme **/
 void testSomme() {
@@ -105,9 +109,7 @@ void testSomme() {
  * (on arrondit à l'entier inférieur)
  **/
 int moyenne(vector<int> t) {
-    return somme(vector<int>t ) % t.size
-        
-
+    return somme(vector<int>t ) % t.size();
 }
 
 /** Test de la fonction moyenne **/
