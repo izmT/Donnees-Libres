@@ -20,9 +20,36 @@ vector<string> jours = {"Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Same
  * case d'indice i, on trouve le nombre total de mariages de l'année 2010+i
  **/
 vector<int> litTableauAnnee(string nom_fichier) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction litTableauAnnee non implantée ligne 24");
+    ifstream fichier; //Déclaration
+    fichier.open("nom_fichier"); // Ouverture de fichier 
+    if(not fichier){
+         throw runtime_error("Fonction litTableauAnnee non implantée ligne 24");
+    }
+    while(fichier>>annee and fichier>>jour and fichier>>nombre){
+        if(annee == 2010){
+            tab[annee-2010]+=nombre;   
 }
+          if(annee == 2011){
+            tab[annee-2010]+=nombre;
+          }
+         if(annee == 2012){
+            tab[annee-2010]+=nombre;
+         }
+         if(annee == 2013){
+            tab[annee-2010]+=nombre;
+         }
+         if(annee == 2014){
+            tab[annee-2010]+=nombre;
+         }
+         if(annee == 2015){
+            tab[annee-2010]+=nombre;
+         }
+    }
+     return tab;
+}
+
+
+
 
 /** Test de la fonction litTableauAnnee **/
 void testLitTableauAnnee() {
@@ -63,17 +90,44 @@ void testIndiceJour() {
 vector<int> litTableauJours(string nom_fichier) {
     ifstream fichier; //Déclaration
     fichier.open("nom_fichier"); // Ouverture de fichier 
-    vector<>tab;
-    tab = vector<int>(7);
-    
-    
-    
-    
-    
-    
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction litTableauJours non implantée ligne 65");
+    if(not fichier){
+         throw runtime_error("Fonction litTableauJours non implantée ligne 65");
+    }
+    vector<int>tab_jours;
+    tab_jours = vector<int>(7)
+    int annee;
+    string jour;
+    int nombre;
+    while(fichier>>annee and fichier>>jour and fichier>>nombre){
+        if(jour=="Lundi"){
+        tab_jours[indiceJour("Lundi"){
+        tab_jours[indiceJour("Lundi")]+=nombre;
+        }
+        if(jour=="Mardi"){
+        tab_jours[indiceJour("Mardi")]+=nombre;
+        }
+        if(jour=="Mercredi"){
+        tab_jours[indiceJour("Mercredi")]+=nombre;
+        }
+        if(jour=="Jeudi"){
+        tab_jours[indiceJour("Jeudi")]+=nombre;
+        }
+        if(jour=="Vendredi"){
+        tab_jours[indiceJour("Vendredi")]+=nombre;
+        }
+        if(jour=="Samedi"){
+        tab_jours[indiceJour("Samedi")]+=nombre;
+        }
+        if(jour=="Dimanche"){
+        tab_jours[indiceJour("Dimanche")]+=nombre;
+        } 
+    }   
+   return tab_jours;
 }
+    
+
+
+
 
 /** Test de la fonction litTableauJours **/
 void testLitTableauJours() {
@@ -147,6 +201,11 @@ void testIndiceMax() {
  * - le pourcentage de mariages célébrés un samedi
  **/
 int main() {
-    test
+    testLitTableauAnnee();
+    testLitTableauJours;
+    testSomme();
+    testMoyenne();
+    testIndiceMax();
+    cout<<moyenne LitTableauAnnee() <<endl;                        //Moyenne nombre de mariage par an 
 }
 
