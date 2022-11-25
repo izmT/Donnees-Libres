@@ -21,7 +21,7 @@ vector<string> jours = {"Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Same
  **/
 vector<int> litTableauAnnee(string nom_fichier) {
     ifstream fichier; //Déclaration
-    fichier.open("nom_fichier"); // Ouverture de fichier 
+    fichier.open(nom_fichier); // Ouverture de fichier 
     if(not fichier){
          throw runtime_error("Fonction litTableauAnnee non implantée ligne 24");
     }
@@ -89,7 +89,7 @@ void testIndiceJour() {
  **/
 vector<int> litTableauJours(string nom_fichier) {
     ifstream fichier; //Déclaration
-    fichier.open("nom_fichier"); // Ouverture de fichier 
+    fichier.open(nom_fichier); // Ouverture de fichier 
     if(not fichier){
          throw runtime_error("Fonction litTableauJours non implantée ligne 65");
     }
@@ -206,6 +206,10 @@ int main() {
     testSomme();
     testMoyenne();
     testIndiceMax();
-    cout<<moyenne LitTableauAnnee() <<endl;                        //Moyenne nombre de mariage par an 
+    cout<<"Le nombre total de mariages célébrés 
+    cout<<moyenne LitTableauAnnee() <<endl;                                   //Moyenne nombre de mariage par an 
+    cout<< indiceMax(LitTableauAnnee)+2010 <<somme(litTableauAnneeindiceMax)<<endl;                 //Année où mariages le plus célébrés + nombre de mariages de cette année
+    cout<<indiceMax(LitTableauJours
+    cout<<"Le pourcentage de mariages cémlébrés le samedi est de "<<
 }
 
