@@ -108,8 +108,9 @@ void testSomme() {
  * @return la moyenne (entière) des valeurs
  * (on arrondit à l'entier inférieur)
  **/
+
 int moyenne(vector<int> t) {
-    return somme(vector<int>t ) % t.size();
+  return (somme (t))/(t.size());
 }
 
 /** Test de la fonction moyenne **/
@@ -146,7 +147,6 @@ void testIndiceMax() {
  * - le pourcentage de mariages célébrés un samedi
  **/
 int main() {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction main non implantée ligne 137");
+    test
 }
 
