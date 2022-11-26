@@ -25,13 +25,18 @@ vector<int> litTableauAnnee(string nom_fichier) {
     if(not fichier){
          throw runtime_error("Fonction litTableauAnnee non implantée ligne 24");
     }
-    while(fichier>>annee and fichier>>jour and fichier>>nombre){
+    vector<int>tab;
+    tab = vector<int>(6)
+    int annee;
+    string jour;
+    int nombre;
+    while(fichier>>annee and fichier>>jours and fichier>>nombre){
         if(annee == 2010){
             tab[annee-2010]+=nombre;   
-}
+         }
           if(annee == 2011){
             tab[annee-2010]+=nombre;
-          }
+         }
          if(annee == 2012){
             tab[annee-2010]+=nombre;
          }
@@ -228,7 +233,7 @@ int main() {
     //Jour de la semaine où on a célébrés le plus de mariages
     vector<int>tab_jours_mariages =LitTableauJours(fichier_a_ouvrir);
     vector<string>tab_jours = {"Lundi","Mardi","Mercredi","Jeudi","Vnedredi","Samedi","Dimanche"};
-    cout<<"Le jour de la semaine où l'on a celebrés le plus de mariages est le "<<tab_jours[indiceMax(LitTableauJours(fichier_a_ouvrir))]<<" avec: "<<tab_jours_mariages[indiceMax(LitTableauJours(fichier_a_ouvrir))]<<' mariages"<<endl;
+    cout<<"Le jour de la semaine où l'on a celebrés le plus de mariages est le "<<tab_jours[indiceMax(LitTableauJours(fichier_a_ouvrir))]<<" avec: "<<tab_jours_mariages[indiceMax(LitTableauJours(fichier_a_ouvrir))]<<" mariages"<<endl;
     // Pourcentage de mariages célébrés le samedi    
     cout<<"Le pourcentage de mariages cémlébrés le Samedi est de "<<(double(tab_jours_mariages[indiceMax(LitTableauJours(fichier_a_ouvrir))])*100<<" %"<<endl;
 }
