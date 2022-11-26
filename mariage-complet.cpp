@@ -230,6 +230,6 @@ int main() {
     vector<string>tab_jours = {"Lundi","Mardi","Mercredi","Jeudi","Vnedredi","Samedi","Dimanche"};
     cout<<"Le jour de la semaine où l'on a celebrés le plus de mariages est le "<<tab_jours[indiceMax(litTableauJours(fichier_a_ouvrir))]<<" avec: "<<tab_jours_mariages[indiceMax(litTableauJours(fichier_a_ouvrir))]<<" mariages"<<endl;
     // Pourcentage de mariages célébrés le samedi    
-    cout<<"Le pourcentage de mariages cémlébrés le Samedi est de "<<(double(tab_jours_mariages[indiceMax(litTableauJours(fichier_a_ouvrir))])*100<<" %"<<endl;
+    cout<<"Le pourcentage de mariages cémlébrés le Samedi est de "<<(double(tab_jours_mariages[indiceMax(litTableauJours(fichier_a_ouvrir))])*100<< " % "<<endl;
 }
 
