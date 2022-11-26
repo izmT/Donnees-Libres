@@ -17,7 +17,7 @@ int main() {
          throw runtime_error("Fonction main non implantée ligne 12");
     }
     string genre;
-    int annee,
+    int annee;
     string prenom;
     int nombre_naissances;
     int nombre_max = 0;
@@ -25,6 +25,16 @@ int main() {
     string prenom_max;
     while(fichier>>genre and fichier>>annee and fichier>>prenom and fichier>>nombre_naissance){
         if(annee == annee_choisie){
-            nom
+            total_naissance += nombre_naissances;
+            if(nombre_naissances > nombre_max){
+                nombre_max = nombre_naissance;
+                prenom_max = prenom;
+            }
+        }
+    }
+    fichier.close();
+    cout<<"En "<<annee_choisie<<" il y a eu "<<total_naissance<<"naissances "<<endl;
+    cout<<"Le prénom le plus donné a été : "<<prenom_max<<" (donnée "<<nombre_max<<" fois)"<<endl;
+    return 0;
 }
 

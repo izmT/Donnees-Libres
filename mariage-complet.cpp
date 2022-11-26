@@ -26,11 +26,11 @@ vector<int> litTableauAnnee(string nom_fichier) {
          throw runtime_error("Fonction litTableauAnnee non implantée ligne 24");
     }
     vector<int>tab;
-    tab = vector<int>(6)
+    tab = vector<int>(6);
     int annee;
     string jour;
     int nombre;
-    while(fichier>>annee and fichier>>jours and fichier>>nombre){
+    while(fichier>>annee and fichier>>jour and fichier>>nombre){
         if(annee == 2010){
             tab[annee-2010]+=nombre;   
          }
@@ -52,8 +52,6 @@ vector<int> litTableauAnnee(string nom_fichier) {
     }
     return tab;
 }
-
-
 
 
 /** Test de la fonction litTableauAnnee **/
@@ -198,8 +196,6 @@ int indiceMax(vector<int> t) {
     }
     return indice;
 }
-
-
 
 /** Test de la fonction IndiceMax **/
 void testIndiceMax() {
