@@ -41,6 +41,7 @@ void testAfficheTableau() {
  * @return un tableau de chaines de caractères à deux dimensions
  **/
 vector<vector<string>> litTableau(string nom_fichier, int nb_colonnes) {
+    ifstream
     
     throw runtime_error("Fonction litTableau non implantée ligne 41");
 }
