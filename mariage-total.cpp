@@ -7,19 +7,22 @@ using namespace std;
 
 /** Calcule et affiche le nombre total de mariages célébrés entre 2010 et 2015 **/
 int main() {
-    ifstream fichier;
-    fichier.open ("statistiques-des-jours-des-mariges.txt");  // Ouverture du fichier
+    ifstream fichier;  //Déclaration
+    fichier.open ("donnees/statistiques-des-jours-des-mariges.txt");  // Ouverture du fichier
+    if(not fichier){
+        throw runtime_error("Erreur à l'ouverture du fichier");
+    }
     int annee;
     string jour;
     int nombre;
-    int somme;  
-    while (fichier>>jour){
-        fichier>>annee;
-        fichier>>nombre;
+    int somme;
+    somme=0;
+    while ( fichier>>annee and fichier>>jour and fichier>>nombre){
         somme=somme+nombre;
     }
     fichier.close();
     cout<<somme<<endl;
     return somme;
+    
 }
 
