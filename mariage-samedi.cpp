@@ -7,8 +7,23 @@ using namespace std;
 
 /** Calcule et affiche le nombre de mariages un samedi entre 2010 et 2015 **/
 int main() {
-    
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction main non implantée ligne 11");
+    ifstream fichier; // Déclaration
+    fichier.open("donnees/statistiques-des-jours-des-mariages.txt"); //Ouverture du fichier
+    if(not fichier){
+    throw runtime_error("Erreur à l'ouverture du fichier");
+    }
+    int annee;
+    string jour;
+    int nombre;
+    int somme;
+    somme=0;
+    while(fichier>>annee and fichier>>jour and fichier>>nombre ) {
+        if(jour=="Samedi"){
+        somme=somme+nombre;
+    }
+}
+fichier.close();
+cout<<somme<<endl;
+return somme;
 }
 
