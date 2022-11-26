@@ -180,9 +180,21 @@ void testMoyenne() {
  * @return l'indice de la valeur maximale ou -1 si le tableau est vide
  **/
 int indiceMax(vector<int> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction indiceMax non implantée ligne 116");
+    if(t.size() == 0){
+        return -1;
+    }
+    int max=t[0];
+    int indice=0;
+    for(int i=1;i<t.size();i++){
+        if (max<t[i]){
+            max = t[i];
+            indice=i;
+        }
+    }
+    return indice;
 }
+
+
 
 /** Test de la fonction IndiceMax **/
 void testIndiceMax() {
