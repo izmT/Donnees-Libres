@@ -50,7 +50,7 @@ vector<int> litTableauAnnee(string nom_fichier) {
             tab[annee-2010]+=nombre;
          }
     }
-     return tab;
+    return tab;
 }
 
 
@@ -92,7 +92,7 @@ void testIndiceJour() {
  * @return un tableau d'entiers tel que dans chaque
  * case d'indice i, on trouve le nombre total de mariages célébrés le jour i
  **/
-vector<int> litTableauJours(string nom_fichier) {
+vector<int> litTableauJours(string nom_fichier){
     ifstream fichier; //Déclaration
     fichier.open(nom_fichier); // Ouverture de fichier 
     if(not fichier){
