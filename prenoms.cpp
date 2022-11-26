@@ -23,11 +23,11 @@ int main() {
     int nombre_max = 0;
     int total_naissance = 0;
     string prenom_max;
-    while(fichier>>genre and fichier>>annee and fichier>>prenom and fichier>>nombre_naissance){
+    while(fichier>>genre and fichier>>annee and fichier>>prenom and fichier>>nombre_naissances){
         if(annee == annee_choisie){
             total_naissance += nombre_naissances;
             if(nombre_naissances > nombre_max){
-                nombre_max = nombre_naissance;
+                nombre_max = nombre_naissances;
                 prenom_max = prenom;
             }
         }
