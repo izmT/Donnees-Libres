@@ -214,13 +214,20 @@ void testIndiceMax() {
  **/
 int main() {
     testLitTableauAnnee();
-    testLitTableauJours;
+    testLitTableauJours();
     testSomme();
     testMoyenne();
     testIndiceMax();
-    cout<<"Le nombre total de mariages célébrés 
-    cout<<moyenne LitTableauAnnee() <<endl;                                   //Moyenne nombre de mariage par an 
-    cout<< indiceMax(LitTableauAnnee)+2010 <<somme(litTableauAnneeindiceMax)<<endl;                 //Année où mariages le plus célébrés + nombre de mariages de cette année
+    string fichier_a_ouvrir = "donnees/statistiques-des-jours-des-mariages.txt";
+    //Nombre total de mariages
+    cout<<"Le nombre total de mariages célébrés entre 2010 et 2015 est de "<<somme(LitTableauAnnee(fichier_a_ouvrir))<<endl;
+    //Nombre moyen de mariages célébrés par an  
+    cout<<"Le nombre de mariages célébré en moyenne par an est de "<<moyenne(LitTableauAnnee(fichier_a_ouvrir))<<endl;                         //Année où on a célébrés le plus de mariages        
+    vector<int>tab=LitTableauAnnee(fichier_a_ouvrir);
+    cout<<"L'année où l'on a célébré le plus de mariages est "<<indiceMax(LitTableauAnnee(fichier_a_ouvrir))+2010<<" avec : "<<tab[indiceMax(LitTableauAnnee(fichier_a_ouvrir))]<<" mariages"<<endl; 
+    //Jour de la semaine où on a célébrés le plus de mariages
+    vector<int>tab_jours_mariages =LitTableauJours(fichier_a_ouvrir);
+    vector<string>
     cout<<indiceMax(LitTableauJours
     cout<<"Le pourcentage de mariages cémlébrés le samedi est de "<<
 }
