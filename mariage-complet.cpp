@@ -224,12 +224,12 @@ int main() {
     //Nombre moyen de mariages célébrés par an  
     cout<<"Le nombre de mariages célébré en moyenne par an est de "<<moyenne(litTableauAnnee(fichier_a_ouvrir))<<endl;                         //Année où on a célébrés le plus de mariages        
     vector<int>tab=litTableauAnnee(fichier_a_ouvrir);
-    cout<<"L'année où l'on a célébré le plus de mariages est "<<indiceMax(litTableauAnnee(fichier_a_ouvrir))+2010<<" avec : "<<tab[indiceMax(litTableauAnnee(fichier_a_ouvrir))]<<" mariages"<<endl; 
+    cout<<"L'année où l'on a célébré le plus de mariages est "<<indiceMax(litTableauAnnee(fichier_a_ouvrir))+2010<<" avec "<<tab[indiceMax(litTableauAnnee(fichier_a_ouvrir))]<<" mariages"<<endl; 
     //Jour de la semaine où on a célébrés le plus de mariages
     vector<int>tab_jours_mariages = litTableauJours(fichier_a_ouvrir);
     vector<string>tab_jours = {"Lundi","Mardi","Mercredi","Jeudi","Vnedredi","Samedi","Dimanche"};
-    cout<<"Le jour de la semaine où l'on a celebrés le plus de mariages est le "<<tab_jours[indiceMax(litTableauJours(fichier_a_ouvrir))]<<" avec: "<<tab_jours_mariages[indiceMax(litTableauJours(fichier_a_ouvrir))]<<" mariages"<<endl;
+    cout<<"Le jour de la semaine où l'on a celebrés le plus de mariages est le "<<tab_jours[indiceMax(litTableauJours(fichier_a_ouvrir))]<<" avec "<<tab_jours_mariages[indiceMax(litTableauJours(fichier_a_ouvrir))]<<" mariages"<<endl;
     // Pourcentage de mariages célébrés le samedi    
-    cout<<"Le pourcentage de mariages cémlébrés le Samedi est de "<<(double(tab_jours_mariages[indiceMax(litTableauJours(fichier_a_ouvrir))])*100<< " % "<<endl;
+    cout<<"Le pourcentage de mariages célébrés le Samedi est de "<<(double(tab_jours_mariages[indiceMax(litTableauJours(fichier_a_ouvrir))])/somme(litTableauAnnee(fichier_a_ouvrir)))*100<< " %"<<endl;
 }
 
