@@ -53,6 +53,7 @@ vector<int> litTableauAnnee(string nom_fichier) {
             tab[annee-2010]+=nombre;
          }
     }
+fichier.close();
     return tab;
 } // (plein de if car lecture fichier une seule fois)
 

@@ -16,17 +16,26 @@ int chercheIndice(vector<string> t, string valeur) {
 
     
 vector<string> distinct(vector<vector<string>> data, int j) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction distinct non implantée ligne 14");
+    string ref=data[0][j];
+    vector<string>tableau={ref};
+    for (int i =1;i<data.size();i++){
+        if(data[i][j]!= ref){
+            tableau.push_back(data[i][j]); //Ajout de l'élément de la colonne j si différent des 
+        }
+    }
+    return tableau;
 }
 
 vector<double> conversionDouble(vector<string> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction conversionDouble non implantée ligne 19");
+    vector<double> resultat = vector<double>(t.size());  // fais la conversion d'une chaêne de caractère en un double
+    for(int i =0; i < t.size(); i++) {
+        istringstream(t[i]) >> resultat[i];
+    }
+    return resultat;
 }
 
 vector<int> groupByInt(vector<vector<string>> data, vector<string> valeurs, int j1, int j2) {
-    // Remplacer cette ligne et la suivante par le code adéquat
+    
     throw runtime_error("Fonction groupByInt non implantée ligne 24");
 }
 

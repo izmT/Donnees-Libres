@@ -5,8 +5,12 @@
 #include "tableau-donnees.hpp"
 
 void afficheTableau(vector<vector<string>> tableau) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction afficheTableau non implantée ligne 9");
+       for (int i = 0; i< tableauTest.size(); i++){
+        for (int j = 0; j<tableau[i].size();j++){              //Parcours tous les sous-tableaux
+            cout<<tableau[i][j]<<" ";
+        } 
+        cout<<endl;
+    }
 }
 
 int moyenne(vector<int> t) {
@@ -15,8 +19,11 @@ int moyenne(vector<int> t) {
 }
 
 int somme(vector<int> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction somme non implantée ligne 19");
+    int somme = 0;
+    for(int i = 0 ; i<t.size(); i++){
+       somme+=t[i];
+}
+return somme;
 }
 
 
@@ -32,8 +39,11 @@ vector<string> colonne(vector<vector<string>> t, int j) {
 
 
 vector<int> conversionInt(vector<string> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction conversionInt non implantée ligne 36");
+        vector<int> resultat = vector<int>(t.size());
+    for(int i =0; i < t.size(); i++) {
+        istringstream(t[i]) >> resultat[i];
+    }
+    return resultat;
 }
 
 vector<vector<string>> selectLignes(vector<vector<string>> t, int j, string valeur) {

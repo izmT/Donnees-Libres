@@ -22,8 +22,8 @@ vector<vector<string>> tableauTest = {
  **/
 void afficheTableau(vector<vector<string>> tableau) {
     for (int i = 0; i< tableauTest.size(); i++){
-        for (int j = 0; j<Tableau[i].size();j++){              //Parcours tous les sous-tableaux
-            cout<<tableau[i][j]<<"";
+        for (int j = 0; j<tableau[i].size();j++){              //Parcours tous les sous-tableaux
+            cout<<tableau[i][j]<<" ";
         } 
         cout<<endl;
     }
@@ -40,10 +40,26 @@ void testAfficheTableau() {
  * @param nb_colonnes le nombre de colonnes du fichier
  * @return un tableau de chaines de caractères à deux dimensions
  **/
-vector<vector<string>> litTableau(string nom_fichier, int nb_colonnes) {
-    ifstream
+vector<vector<string>> litTableau(string nom_fichier, int nb_colonnes){
+    ifstream fichier;   //Déclaration
+    fichier.open(nom_fichier);  // Ouverture du fichier
+    if(not fichier){
+       throw runtime_error("Erreur à l'ouverture");
+    }
+   vector<vector<string>>tableau={}; // déclaration et initialisation du tableau 2D final
+    vector<string>sous_tableau;      // déclaration de sous-tableau qui représente chaque ligne du fichier
+    string caractere;
     
-    throw runtime_error("Fonction litTableau non implantée ligne 41");
+   while(fichier>>caractere){      // lecture du fichier élément par élément et ligne par ligne 
+       sous_tableau ={};           // initialisation
+       sous_tableau.push_back(caractere);  // ajout du premier élément d'une ligne
+       for(int i=1;i<nb_colonnes;i++){
+        fichier>>caractere;
+        sous_tableau.push_back(caractere);  // ajout des éléments manquants de la ligne 
+    }
+    tableau.push_back(sous_tableau);    // ajout de la ligne dans le tableau 2D final
+ }
+return tableau;
 }
 
 /** Test de la fonction litTableau **/
@@ -93,20 +109,32 @@ void testConversionInt() {
 
 /** copier la fonction somme déjà écrite **/
 int somme(vector<int> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction somme non implantée ligne 92");
+    int somme = 0;
+    for(int i = 0 ; i<t.size(); i++){
+       somme+=t[i];
+}
+return somme;
 }
 
 /** copier la fonction moyenne déjà écrite **/
 int moyenne(vector<int> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction moyenne non implantée ligne 98");
+    return (somme (t))/(t.size());
 }
 
 /** copier la fonction indiceMax déjà écrite **/
 int indiceMax(vector<int> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction indiceMax non implantée ligne 104");
+    if(t.size() == 0){
+        return -1;
+    }
+    int max=t[0];
+    int indice=0;
+    for(int i=1;i<t.size();i++){
+        if (max<t[i]){
+            max = t[i];
+            indice=i;
+        }
+    }
+    return indice;
 }
 
 /** Sélection des lignes d'un tableau de données
@@ -118,10 +146,14 @@ int indiceMax(vector<int> t) {
  *  que la colonne j ait la valeur correspondant au critère
  **/
 vector<vector<string>> selectLignes(vector<vector<string>> t, int j, string valeur) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction selectLignes non implantée ligne 117");
+    vector<vector<string>>tableau={};
+    for(int i=0;i<t.size();i++){
+        if(t[i][j]==valeur){
+            tableau.push_back(t[i]);
+        }
+    }
+    return tableau;
 }
-
 /** Test de la fonction selectLignes **/
 void testSelectLignes() {
     CHECK(selectLignes(tableauTest, 0, "M") == vector<vector<string>>({{ "M", "2011", "Bubulle", "3"}}));
@@ -135,7 +167,9 @@ void testSelectLignes() {
  * - la meilleure année pour ce prénom pour les garçons et filles
  **/
 int main() {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction main non implantée ligne 134");
+    testAfficheTableau();
+   testLitTableau();
+    afficheTableau( litTableau("donnees/donnees-test.txt", 4));
+    testSelectLignes();
 }
 
