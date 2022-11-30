@@ -5,10 +5,16 @@
 #include "tableau-donnees-avance.hpp"
 
 int chercheIndice(vector<string> t, string valeur) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction chercheIndice non implantée ligne 9");
+    for(int i = 0; i<t.size();i++){
+        if(t[i]==valeur){
+            return i;
+        }
+    }
+    return -1;  // Valeur chercher qui n'est pas dans le tableau
 }
 
+
+    
 vector<string> distinct(vector<vector<string>> data, int j) {
     // Remplacer cette ligne et la suivante par le code adéquat
     throw runtime_error("Fonction distinct non implantée ligne 14");

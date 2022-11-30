@@ -22,15 +22,18 @@ vector<string> jours = {"Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Same
 vector<int> litTableauAnnee(string nom_fichier) {
     ifstream fichier; //Déclaration
     fichier.open(nom_fichier); // Ouverture de fichier 
+    //Vérifie que le fichier existe
     if(not fichier){
          throw runtime_error("Fonction litTableauAnnee non implantée ligne 24");
     }
     vector<int>tab;
     tab = vector<int>(6);
+    
+    // Représente les données du fichier  (3 colonnes)
     int annee;
     string jour;
     int nombre;
-    while(fichier>>annee and fichier>>jour and fichier>>nombre){
+    while(fichier>>annee and fichier>>jour and fichier>>nombre){ //Lecture du fichier une seue fois (avec les if)
         if(annee == 2010){
             tab[annee-2010]+=nombre;   
          }
@@ -51,7 +54,7 @@ vector<int> litTableauAnnee(string nom_fichier) {
          }
     }
     return tab;
-}
+} // (plein de if car lecture fichier une seule fois)
 
 
 /** Test de la fonction litTableauAnnee **/
@@ -99,31 +102,15 @@ vector<int> litTableauJours(string nom_fichier) {
     vector<int>tab_jours;
     tab_jours = vector<int>(7);
     int annee;
-    string jour;
+    string day;
     int nombre;
-    while(fichier>>annee and fichier>>jour and fichier>>nombre){
-        if(jour=="Lundi"){
-            tab_jours[indiceJour("Lundi")]+=nombre;
+    while(fichier>>annee and fichier>>day and fichier>>nombre){
+        for(int i = 0; i<jours.size();i++){
+            if(day==jours[i]){
+                tab_jours[indiceJour(jours[i])]+=nombre;
             }
-        if(jour == "Mardi"){
-           tab_jours[indiceJour("Mardi")]+=nombre;
-           }
-        if(jour == "Mercredi"){ 
-           tab_jours[indiceJour("Mercredi")]+=nombre;
-           } 
-        if(jour =="Jeudi"){
-           tab_jours[indiceJour("Jeudi")]+=nombre;
-           }
-        if(jour == "Vendredi"){
-           tab_jours[indiceJour("Vendredi")]+=nombre;
-           }
-        if(jour == "Samedi"){
-           tab_jours[indiceJour("Samedi")]+=nombre;
-           }
-        if(jour=="Dimanche"){
-            tab_jours[indiceJour("Dimanche")]+=nombre;
-            } 
-   }   
+        }
+    }
    return tab_jours;
 }
     
@@ -218,18 +205,25 @@ int main() {
     testSomme();
     testMoyenne();
     testIndiceMax();
+    
     string fichier_a_ouvrir = "donnees/statistiques-des-jours-des-mariages.txt";
+    
     //Nombre total de mariages
-    cout<<"Le nombre total de mariages célébrés entre 2010 et 2015 est de "<<somme(litTableauAnnee(fichier_a_ouvrir))<<endl;
+    cout<<"Le nombre total de mariages célébrés entre 2010 et 2015 est de "<<somme(litTableauAnnee(fichier_a_ouvrir))<<endl; // (fais la somme des mariages par année)
+    
     //Nombre moyen de mariages célébrés par an  
-    cout<<"Le nombre de mariages célébré en moyenne par an est de "<<moyenne(litTableauAnnee(fichier_a_ouvrir))<<endl;                         //Année où on a célébrés le plus de mariages        
-    vector<int>tab=litTableauAnnee(fichier_a_ouvrir);
-    cout<<"L'année où l'on a célébré le plus de mariages est "<<indiceMax(litTableauAnnee(fichier_a_ouvrir))+2010<<" avec "<<tab[indiceMax(litTableauAnnee(fichier_a_ouvrir))]<<" mariages"<<endl; 
+    cout<<"Le nombre de mariages célébré en moyenne par an est de "<<moyenne(litTableauAnnee(fichier_a_ouvrir))<<endl;
+    
+    //Année où on a célébrés le plus de mariages        
+    vector<int>tab_annee_mariages=litTableauAnnee(fichier_a_ouvrir); // (AFFECTATIOn crée pour simplifier l'écriture car sinn ce serait trop long à écrire)
+    cout<<"L'année où l'on a célébré le plus de mariages est "<<indiceMax(tab_annee_mariages)+2010<<" avec "<<tab_annee_mariages[indiceMax(tab_annee_mariages)]<<" mariages"<<endl;
+    
     //Jour de la semaine où on a célébrés le plus de mariages
-    vector<int>tab_jours_mariages = litTableauJours(fichier_a_ouvrir);
-    vector<string>tab_jours = {"Lundi","Mardi","Mercredi","Jeudi","Vnedredi","Samedi","Dimanche"};
-    cout<<"Le jour de la semaine où l'on a celebrés le plus de mariages est le "<<tab_jours[indiceMax(litTableauJours(fichier_a_ouvrir))]<<" avec "<<tab_jours_mariages[indiceMax(litTableauJours(fichier_a_ouvrir))]<<" mariages"<<endl;
+    vector<int>tab_jours_mariages = litTableauJours(fichier_a_ouvrir);// Tableau du total des mariages par jour 
+    
+    cout<<"Le jour de la semaine où l'on a celebrés le plus de mariages est le "<<jours[indiceMax(tab_jours_mariages)]<<" avec "<<tab_jours_mariages[indiceMax(tab_jours_mariages)]<<" mariages"<<endl; // (grace a jour on va afficher le jour et pas l'indice)
+    
     // Pourcentage de mariages célébrés le samedi    
-    cout<<"Le pourcentage de mariages célébrés le Samedi est de "<<(double(tab_jours_mariages[indiceMax(litTableauJours(fichier_a_ouvrir))])/somme(litTableauAnnee(fichier_a_ouvrir)))*100<< " %"<<endl;
+    cout<<"Le pourcentage de mariages célébrés le Samedi est de "<<(double(tab_jours_mariages[indiceJour("Samedi")])/somme(tab_annee_mariages))*100<< " %"<<endl; // 
 }
 
