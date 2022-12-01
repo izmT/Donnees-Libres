@@ -168,8 +168,36 @@ void testSelectLignes() {
  **/
 int main() {
     testAfficheTableau();
-   testLitTableau();
-    afficheTableau( litTableau("donnees/donnees-test.txt", 4));
+    testLitTableau();
+    testColonne();
     testSelectLignes();
+    string fichier_a_ouvrir="donnees/liste_des_prenoms.txt";
+
+    //Affiche le nombre total de naissances
+    cout<<somme(conversionInt(colonne(litTableau(fichier_a_ouvrir,4),3)))<<endl;
+
+    string prenom_choisi;
+    cin>>prenom_choisi;
+
+    //sélectionne seulement les lignes contenant le prénom cherché
+    vector<vector<string>>fille=selectLignes(litTableau(fichier_a_ouvrir,4),2,prenom_choisi);
+    
+    //sélectionne les lignes contenant les garçons avec le prénom donnée
+    vector<vector<string>>garcon=selectLignes(ligne_prenom,0,"M");
+    
+    //sélectionne les lignes contenant les filles avec le prénom donnée
+    vector<vector<string>>fille=selectLignes(ligne_prenom,0,"F");
+
+    //cherche l'effectif du prénom donné en fonction du genre
+    if(somme(conversion Int(colonne(garcon,3)))!=0){
+    cout<<"Le prénom "<<prenom_choisie<<" a été donné à "<<somme(conversionInt (colonne(garcon,3)))<<" garçons entre 2006 et 2021"<<endl;
+    }else{
+        cout<<"Le prénom "<<prenom_choisi<<" a été donné à aucun garçons entre 2006 et 2021"<<endl;
+    }
+    if(somme(conversionInt(colonne(fille,3)))!=0{
+        cout<<"Le prénom "<<prenom_choisie<<" a été donné à "<<somme
+    
+    
+    
 }
 
