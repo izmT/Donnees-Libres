@@ -195,9 +195,26 @@ int main() {
         cout<<"Le prénom "<<prenom_choisi<<" a été donné à aucun garçons entre 2006 et 2021"<<endl;
     }
     if(somme(conversionInt(colonne(fille,3)))!=0{
-        cout<<"Le prénom "<<prenom_choisie<<" a été donné à "<<somme
-    
-    
-    
+        cout<<"Le prénom "<<prenom_choisie<<" a été donné à "<<somme(conversionInt (colonne(fille,3)))<<"filles entre 2006 et 2021"<<endl;
+    }else{
+        cout<<"Le prénom "<<prenom_choisi<<" a été donné à aucune filles entre 2006 et 2021"<<endl;
+    }
+
+    //Cherche l'année la plus forte 
+    vector<string> annee_prenom=colonne(ligne_prenom,1);
+    string annee_forte = annee_prenom[0];
+    int compteur2=0;
+    for(int j=0;j<annee_prenom.size();j++){
+        int compteur1=0;
+        if(annee_prenom[j]==annee_prenom[i]){
+            compteur1++;
+        }
+    }
+    compteur2=compteur1;
+        if(compteur1>=compteur2){
+            annee_forte=annee_prenom[j];
+        }
+    }
+    cout<<annee_forte<<endl;
 }
 
