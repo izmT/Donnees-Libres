@@ -14,8 +14,7 @@ void afficheTableau(vector<vector<string>> tableau) {
 }
 
 int moyenne(vector<int> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction moyenne non implantée ligne 14");
+    return (somme (t))/(t.size());
 }
 
 int somme(vector<int> t) {
@@ -28,8 +27,18 @@ return somme;
 
 
 int indiceMax(vector<int> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction indiceMax non implantée ligne 25");
+    if(t.size() == 0){
+        return -1;
+    }
+    int max=t[0];
+    int indice=0;
+    for(int i=1;i<t.size();i++){
+        if (max<t[i]){
+            max = t[i];
+            indice=i;
+        }
+    }
+    return indice;
 }
 
 vector<string> colonne(vector<vector<string>> t, int j) {
