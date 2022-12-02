@@ -25,6 +25,7 @@ vector<vector<string>> litTableau(string nom_fichier, int nb_colonnes) {
     }
     tableau.push_back(sous_tableau);
  }
+    fichier.close();
 return tableau;
 }
 
