@@ -2,6 +2,7 @@
 /** @file **/
 #include <fstream>
 #include <sstream>
+#include <iostream>
 #include "tableau-donnees-avance.hpp"
 
 int chercheIndice(vector<string> t, string valeur) {
