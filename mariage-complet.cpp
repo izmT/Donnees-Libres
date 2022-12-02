@@ -112,6 +112,7 @@ vector<int> litTableauJours(string nom_fichier) {
             }
         }
     }
+   fichier.close();
    return tab_jours;
 }
     
