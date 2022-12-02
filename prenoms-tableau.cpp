@@ -59,6 +59,7 @@ vector<vector<string>> litTableau(string nom_fichier, int nb_colonnes){
     }
     tableau.push_back(sous_tableau);    // ajout de la ligne dans le tableau 2D final
  }
+fichier.close();
 return tableau;
 }
 
