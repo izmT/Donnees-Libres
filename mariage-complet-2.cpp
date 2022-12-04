@@ -23,8 +23,13 @@ vector<string> jours = {"Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Same
  * case d'indice i, on trouve le nombre total de mariages de l'année 2010+i
  **/
 vector<int> creeTableauAnnee(vector<vector<string>> data) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction creeTableauAnnee non implantée ligne 27");
+    vector<int>tab{};
+    for(int i=0;i<annees.size();i++){ //parcours le tableau des années
+        vector<vector<string>>tab_donnee_annee=selectLignes(data,0,annees[i]); //sélectionne les lignes en fonction des années
+        int total_annee=somme(conversionInt(colonne(tab_donnee_annee,2))); // calcul le total de mariage en fonctions des années
+        tab.push_back(total_annee);
+        }
+    return tab;
 }
 
 /** Test de la fonction CreeTableauAnnee **/
@@ -66,9 +71,15 @@ void testIndiceJour() {
  * case d'indice i, on trouve le nombre total de mariages célébrés le jour i
  **/
 vector<int> creeTableauJours(vector<vector<string>> data) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction creeTableauJours non implantée ligne 70");
+    vector<int>tab={};
+    for(int j=0;j<jours.size();j++){ // parcours le tableau des jours
+        vector<vector<string>>tab_donnee_jour=selectLignes(data,1,jours[j]); //sélectionne les ligne en fonction du jour
+        int total_jour=somme(conversionInt(colonne(tab_donnee_jour,2))); // calcul le total de mariage en fonction du jour
+        tab.push_back(total_jour);
+    }
+    return tab;
 }
+
 
 /** Test de la fonction litTableauJours **/
 void testCreeTableauJours() {
@@ -88,7 +99,26 @@ void testCreeTableauJours() {
  * - le pourcentage de mariages célébrés un samedi
  **/
 int main() {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction main non implantée ligne 92");
+    testCreeTableauAnnee();
+    testCreeTableauJours();
+    vector<vector<string>> data = litTableau("donnees/statistiques-des-jours-des-mariages.txt", 3);
+    // Nombre total de mariages
+    cout<<"Le nombre de total de mariages célébrés entre 2010 et 2015 est de "<<somme(creeTableauAnnee(data))<<endl;
+    
+    //Nombre moyen de mariages célébrés par an
+    cout<<"Le nombre de mariages célébrés en moyenne par an est de "<<moyenne(creeTableauAnnee(data))<<endl;
+    
+    //l'année où l'on a célébrés le plus de mariages
+    vector<int>tab_annee_mariages=creeTableauAnnee(data);
+    cout<<"L’année où l’on a célébré le plus de mariages est "<<indiceMax(tab_annee_mariages)+2010<<" avec : "<<tab_annee_mariages[indiceMax(tab_annee_mariages)]<<" mariages"<<endl;
+    
+    //le jour de la semaine où l'on célèbre le plus de mariages
+    vector<int>tab_jours_mariages =creeTableauJours(data); // tableau de total de mariages par jour
+    
+    cout<<"Le jour de la semaine où l'on a célébrés le plus de mariages est le "<<jours[indiceMax(tab_jours_mariages)]<<" avec: "<<tab_jours_mariages[indiceMax(tab_jours_mariages)]<<" mariages"<<endl;
+    
+    //Pourcentage de mariages célébrés un samedi
+    cout<<"Le pourcentage de mariages célébrés le Samedi est de "<<(double(tab_jours_mariages[indiceJour("Samedi")])/somme(tab_annee_mariages))*100<< " %"<<endl; 
+
 }
 
