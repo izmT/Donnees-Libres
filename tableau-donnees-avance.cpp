@@ -36,25 +36,63 @@ vector<double> conversionDouble(vector<string> t) {
 }
 
 vector<int> groupByInt(vector<vector<string>> data, vector<string> valeurs, int j1, int j2) {
-    
-    throw runtime_error("Fonction groupByInt non implantée ligne 24");
+    vector<int>tableau_group={};
+    for(int k=0;k<valeurs.size();k++){
+        int somme=0;
+        for(int i=0;i<data.size();i++){
+            if(data[i][j1]==valeurs[k]){
+                int donnee_convertie;
+                istringstream(data[i][j2])>>donnee_convertie;
+                somme+=donnee_convertie;
+            }
+        }
+        tableau_group.push_back(somme);
+    }
+    return tableau_group; 
 }
 
+
 vector<double> groupByDouble(vector<vector<string>> data, vector<string> valeurs, int j1, int j2) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction groupByDouble non implantée ligne 29");
+     vector<double>tableau_group={};
+    for(int k=0;k<valeurs.size();k++){
+        double somme=0;
+        for(int i=0;i<data.size();i++){
+            if(data[i][j1]==valeurs[k]){
+                double donnee_convertie;
+                istringstream(data[i][j2])>>donnee_convertie;
+                somme+=donnee_convertie;
+            }
+        }
+        tableau_group.push_back(somme);
+    }
+    return tableau_group; 
 }
+
 
 template<class T>
 vector<T> conversion(vector<string> t) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction conversion non implantée ligne 35");
+   vector<T> tab = vector<T>(t.size());
+    for(int i=0;i<t.size();i++){
+        istringstream(t[i]) >> tab[i];
+    }
+    return tab;
 }
 
 template<class T>
 vector<T> groupBy(vector<vector<string>> data, vector<string> valeurs, int j1, int j2) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction groupBy non implantée ligne 41");
+    vector<T>tableau_group={};
+    for(int k=0;k<valeurs.size();k++){
+        T somme=0;
+        for(int i=0;i<data.size();i++){
+            if(data[i][j1]==valeurs[k]){
+                T donnee_convertie;
+                istringstream(data[i][j2])>>donnee_convertie;
+                somme+=donnee_convertie;
+            }
+        }
+        tableau_group.push_back(somme);
+    }
+    return tableau_group; 
 }
 
 // Force l'instanciation des templates
