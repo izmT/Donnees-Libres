@@ -79,9 +79,15 @@ void testLitTableau() {
  * @return la colonne j, représentée par un vecteur de chaines de caractères
  **/
 vector<string> colonne(vector<vector<string>> t, int j) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction colonne non implantée ligne 61");
+    vector<string>colonne;
+    colonne=vector<string>(t.size());
+    for(int i=0;i<t.size();i++){
+        colonne[i]=t[i][j];
+    }
+    return colonne;
+    
 }
+
 
 /** Test de la fonction colonne **/
 void testColonne() {
