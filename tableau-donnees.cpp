@@ -5,7 +5,7 @@
 #include "tableau-donnees.hpp"
 
 void afficheTableau(vector<vector<string>> tableau) {
-       for (int i = 0; i< tableauTest.size(); i++){
+       for (int i = 0; i< tableauTest.size(); i++){         // Parcours le tableau
         for (int j = 0; j<tableau[i].size();j++){              //Parcours tous les sous-tableaux
             cout<<tableau[i][j]<<" ";
         } 
@@ -14,8 +14,13 @@ void afficheTableau(vector<vector<string>> tableau) {
 }
 
 int moyenne(vector<int> t) {
-    return (somme (t))/(t.size());
+    int somme=0;
+    for(int i =0;i<t.size();i++){
+        somme+=t[i];
+    }
+    return somme/t.size();
 }
+
 
 int somme(vector<int> t) {
     int somme = 0;
@@ -42,8 +47,13 @@ int indiceMax(vector<int> t) {
 }
 
 vector<string> colonne(vector<vector<string>> t, int j) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction colonne non implantée ligne 30");
+    vector<string>colonne;
+    colonne=vector<string>(t.size());
+    for(int i=0;i<t.size();i++){
+        colonne[i]=t[i][j];
+    }
+    return colonne;
+    
 }
 
 
@@ -56,7 +66,11 @@ vector<int> conversionInt(vector<string> t) {
 }
 
 vector<vector<string>> selectLignes(vector<vector<string>> t, int j, string valeur) {
-    // Remplacer cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction selectLignes non implantée ligne 41");
+    vector<vector<string>>tableau;
+    for(int i=0;i<t.size();i++){
+        if(t[i][j]==valeur){
+            tableau.push_back(t[i]);
+        }
+    }
+    return tableau;
 }
-
