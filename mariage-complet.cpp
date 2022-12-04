@@ -202,30 +202,33 @@ void testIndiceMax() {
  * - le pourcentage de mariages célébrés un samedi
  **/
 int main() {
+    // Execute l'ensemble des fonctions test
     testLitTableauAnnee();
     testLitTableauJours();
     testSomme();
     testMoyenne();
     testIndiceMax();
     
-    string fichier_a_ouvrir = "donnees/statistiques-des-jours-des-mariages.txt";
+    string fichier_a_ouvrir ="donnees/statistiques-des-jours-des-mariages.txt";
     
-    //Nombre total de mariages
-    cout<<"Le nombre total de mariages célébrés entre 2010 et 2015 est de "<<somme(litTableauAnnee(fichier_a_ouvrir))<<endl; // (fais la somme des mariages par année)
+    // Nombre total de mariages
+    cout<<"Le nombre de total de mariages célébrés entre 2010 et 2015 est de "<<somme(litTableauAnnee(fichier_a_ouvrir))<<endl;
     
-    //Nombre moyen de mariages célébrés par an  
-    cout<<"Le nombre de mariages célébré en moyenne par an est de "<<moyenne(litTableauAnnee(fichier_a_ouvrir))<<endl;
+    //Nombre moyen de mariages célébrés par an
+    cout<<"Le nombre de mariages célébrés en moyenne par an est de "<<moyenne(litTableauAnnee(fichier_a_ouvrir))<<endl;
     
-    //Année où on a célébrés le plus de mariages        
-    vector<int>tab_annee_mariages=litTableauAnnee(fichier_a_ouvrir); // (AFFECTATIOn crée pour simplifier l'écriture car sinn ce serait trop long à écrire)
-    cout<<"L'année où l'on a célébré le plus de mariages est "<<indiceMax(tab_annee_mariages)+2010<<" avec "<<tab_annee_mariages[indiceMax(tab_annee_mariages)]<<" mariages"<<endl;
+    //l'année où l'on a célébrés le plus de mariages
+    vector<int>tab_annee_mariages=litTableauAnnee(fichier_a_ouvrir);
+    cout<<"L’année où l’on a célébré le plus de mariages est "<<indiceMax(tab_annee_mariages)+2010<<" avec : "<<tab_annee_mariages[indiceMax(tab_annee_mariages)]<<" mariages"<<endl;
     
-    //Jour de la semaine où on a célébrés le plus de mariages
-    vector<int>tab_jours_mariages = litTableauJours(fichier_a_ouvrir);// Tableau du total des mariages par jour 
+    //le jour de la semaine où l'on célèbre le plus de mariages
+    vector<int>tab_jours_mariages =litTableauJours(fichier_a_ouvrir); // tableau de total de mariages par jour
     
-    cout<<"Le jour de la semaine où l'on a celebrés le plus de mariages est le "<<jours[indiceMax(tab_jours_mariages)]<<" avec "<<tab_jours_mariages[indiceMax(tab_jours_mariages)]<<" mariages"<<endl; // (grace a jour on va afficher le jour et pas l'indice)
+    cout<<"Le jour de la semaine où l'on a célébrés le plus de mariages est le "<<jours[indiceMax(tab_jours_mariages)]<<" avec: "<<tab_jours_mariages[indiceMax(tab_jours_mariages)]<<" mariages"<<endl;
     
-    // Pourcentage de mariages célébrés le samedi    
-    cout<<"Le pourcentage de mariages célébrés le Samedi est de "<<(double(tab_jours_mariages[indiceJour("Samedi")])/somme(tab_annee_mariages))*100<< " %"<<endl; // 
+    //Pourcentage de mariages célébrés un samedi
+    cout<<"Le pourcentage de mariages célébrés le Samedi est de "<<(double(tab_jours_mariages[indiceJour("Samedi")])/somme(tab_annee_mariages))*100<< " %"<<endl; 
+
+
 }
 
