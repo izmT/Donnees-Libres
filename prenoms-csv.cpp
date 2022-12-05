@@ -11,7 +11,7 @@ using namespace std;
 int main() {
     string annee_choisie;
     cout<<"Entrez une année entre 2006 et 2021 : ";
-    cin>> annee_choisie; // demande à l'utilisateur de saisir le noms d'année
+    cin>> annee_choisie; // demande à l'utilisateur de saisir l'année
     ifstream fichier; //Déclaration
     fichier.open("donnees/liste_des_prenoms.csv"); //Ouverture
     // Vérifie que le fichier existe
