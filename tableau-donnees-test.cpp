@@ -30,7 +30,7 @@ void testSomme() {
 }
 
 void testIndiceMax() {
-    CHECK( IndiceMax(c) == 3 );
+    CHECK( indiceMax(c) == 1 );
 }
 
 void testColonne() {

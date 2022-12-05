@@ -5,7 +5,7 @@
 #include "tableau-donnees.hpp"
 
 void afficheTableau(vector<vector<string>> tableau) {
-       for (int i = 0; i< tableauTest.size(); i++){         // Parcours le tableau
+       for (int i = 0; i< tableau.size(); i++){         // Parcours le tableau
         for (int j = 0; j<tableau[i].size();j++){              //Parcours tous les sous-tableaux
             cout<<tableau[i][j]<<" ";
         } 

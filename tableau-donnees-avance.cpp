@@ -16,13 +16,13 @@ int chercheIndice(vector<string> t, string valeur) {
 
 
     
-vector<string> distinct(vector<vector<string>> data, int j) {
-    string ref=data[0][j];
-    vector<string>tableau={ref};
-    for (int i =1;i<data.size();i++){
-        if(data[i][j]!= ref){
-            tableau.push_back(data[i][j]); //Ajout de l'élément de la colonne j si différent des 
-        }
+vector<string> distinct(vector<vector<string>> data, int j) { 
+    vector<string>tableau={};
+    tableau.push_back(data[0][j]);//ajout du premier élément de la colonne donnée
+   for(int i=1;i<data.size();i++){
+       if(chercheIndice(tableau,data[i][j])==-1){ 
+           tableau.push_back(data[i][j]); // ajout de l'élément de la colonne j si différent des éléments déjà ajouté dans le tableau
+       }
     }
     return tableau;
 }
