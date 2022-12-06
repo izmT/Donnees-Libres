@@ -53,7 +53,7 @@ présence de tests, bogues et limitations connus, etc.*
 - Exercice 8 : complété( avec le code fourni par le professeur),(Question trèfles non faites) fichier compile avec aucune erreur
 - Exercice 9 :  complété, fichier compile avec aucune erreur
 - Exercices pour aller plus loin: mannipulation libre sur deux fichiers différentes (fontaine_a_boire.cpp, pass_seniors.cpp), fichiers compile avec aucune erreur.
-- 
+-
 
 +++ {"tags": []}
 
