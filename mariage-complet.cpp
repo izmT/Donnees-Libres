@@ -26,8 +26,8 @@ vector<int> litTableauAnnee(string nom_fichier) {
     if(not fichier){
          throw runtime_error("Fonction litTableauAnnee non implantée ligne 24");
     }
-    vector<int>tab;
-    tab = vector<int>(6);
+    vector<int>tab;      // Déclaration
+    tab = vector<int>(6);   // Allocation
     
     // Représente les données du fichier  (3 colonnes)
     int annee;
@@ -97,11 +97,11 @@ void testIndiceJour() {
 vector<int> litTableauJours(string nom_fichier) {
     ifstream fichier; //Déclaration
     fichier.open(nom_fichier); // Ouverture de fichier 
-    if(not fichier){
+    if(not fichier){               // Vérification état du fichier
          throw runtime_error("Erreur à l'ouverture du fichier");
     }
-    vector<int>tab_jours;
-    tab_jours = vector<int>(7);
+    vector<int>tab_jours;     // Déclaration 
+    tab_jours = vector<int>(7);  // Allocation
     int annee;
     string day;
     int nombre;

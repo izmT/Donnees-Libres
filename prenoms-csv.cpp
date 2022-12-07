@@ -44,7 +44,7 @@ int main() {
         //le fichier de donnée a été créé par/pour Windows.
         // Si on l'utilise sous Linux, il faut supprimer le '\r' qui n'est pas
         // géré automatiquement par getline.
-        if ( nombre2.size() > 0 && nombre2[nombre2.length()-1] == '\r' ) {
+        if ( nombre2.size() > 0 && nombre2[nombre2.length()-1] == '\r' ) {    // Utiliser la fonction getline sous linux
             nombre2.resize(nombre2.length() - 1);
         }
 
