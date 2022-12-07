@@ -9,7 +9,7 @@ using namespace std;
 int main() {
     ifstream fichier; // Déclaration
     fichier.open("donnees/statistiques-des-jours-des-mariages.txt"); //Ouverture du fichier
-    if(not fichier){
+    if(not fichier){                                  //Vérification état du fichier
     throw runtime_error("Erreur à l'ouverture du fichier");
     }
     int annee;

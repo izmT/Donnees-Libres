@@ -10,11 +10,11 @@ using namespace std;
 int main() {
     int annee_choisie;
     cout<<"Entrez une année entre 2006 et 2021 : ";
-    cin>> annee_choisie;
+    cin>> annee_choisie;      //lecture depuis un clavier
     ifstream fichier;         // Déclaration
     fichier.open("donnees/liste_des_prenoms.txt");        //Ouverture
     if (not fichier){
-         throw runtime_error("Fonction main non implantée ligne 12");
+         throw runtime_error("Fonction main non implantée ligne 12");   //Vérification état du fichier
     }
     string genre;
     int annee;
@@ -25,7 +25,7 @@ int main() {
     string prenom_max;
     while(fichier>>genre and fichier>>annee and fichier>>prenom and fichier>>nombre_naissances){
         if(annee == annee_choisie){
-            total_naissance += nombre_naissances;
+            total_naissance += nombre_naissances;  // affecte en additionnant
             if(nombre_naissances > nombre_max){
                 nombre_max = nombre_naissances;
                 prenom_max = prenom;
