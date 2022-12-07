@@ -55,7 +55,7 @@ vector<int> litTableauAnnee(string nom_fichier) {
     }
 fichier.close();
     return tab;
-} // (plein de if car lecture fichier une seule fois)
+} 
 
 
 /** Test de la fonction litTableauAnnee **/
