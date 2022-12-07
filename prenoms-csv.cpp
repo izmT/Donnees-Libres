@@ -21,8 +21,8 @@ int main() {
     string entete;
     getline(fichier,entete);
     
-    //données du fichier csv (du type chaine de caractère)
-    string nombre_declare;
+    //données du fichier csv 
+    string nombre_declare;  // Déclaration pour chaque élément du fichier
     string genre;
     string annee;
     string prenom;
@@ -48,7 +48,7 @@ int main() {
             nombre2.resize(nombre2.length() - 1);
         }
 
-    // Conversion du nombre en entier
+    // Conversion du nombre de la dernière colonne en entier
         istringstream(nombre2) >> nombre_naissances;
 
         if(annee == annee_choisie){
